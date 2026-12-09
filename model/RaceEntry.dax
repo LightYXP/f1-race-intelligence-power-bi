@@ -1,0 +1,19 @@
+-- Modeling > New table. Source Results and Qualifying with the same RaceDriverKey.
+RaceEntry =
+VAR RaceResults =
+    SELECTCOLUMNS(
+        FILTER(Results, LOOKUPVALUE(Races[year], Races[raceId], Results[raceId]) >= 1994),
+        "RaceDriverKey", Results[RaceDriverKey],
+        "raceId", Results[raceId],
+        "driverId", Results[driverId],
+        "constructorId", Results[constructorId]
+    )
+VAR QualifyingEntries =
+    SELECTCOLUMNS(
+        FILTER(Qualifying, LOOKUPVALUE(Races[year], Races[raceId], Qualifying[raceId]) >= 1994),
+        "RaceDriverKey", Qualifying[RaceDriverKey],
+        "raceId", Qualifying[raceId],
+        "driverId", Qualifying[driverId],
+        "constructorId", Qualifying[constructorId]
+    )
+RETURN DISTINCT(UNION(RaceResults, QualifyingEntries))

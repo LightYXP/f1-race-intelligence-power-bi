@@ -1,0 +1,47 @@
+-- Create each column separately in the corresponding Power BI table.
+-- Pit_stops:
+Position Before Stop =
+VAR DriverRace = Pit_stops[RaceDriverKey]
+VAR StopLap = Pit_stops[lap]
+RETURN LOOKUPVALUE(Lap_times[position], Lap_times[RaceDriverKey], DriverRace, Lap_times[lap], StopLap - 1)
+
+-- Pit_stops:
+Position After Stop =
+VAR DriverRace = Pit_stops[RaceDriverKey]
+VAR StopLap = Pit_stops[lap]
+RETURN LOOKUPVALUE(Lap_times[position], Lap_times[RaceDriverKey], DriverRace, Lap_times[lap], StopLap + 1)
+
+-- Pit_stops:
+Position Change Around Stop =
+VAR BeforeStop = Pit_stops[Position Before Stop]
+VAR AfterStop = Pit_stops[Position After Stop]
+RETURN IF(ISBLANK(BeforeStop) || ISBLANK(AfterStop), BLANK(), BeforeStop - AfterStop)
+
+-- Pit_stops:
+Pre-Stop Pace (sec) =
+VAR DriverRace = Pit_stops[RaceDriverKey]
+VAR StopLap = Pit_stops[lap]
+RETURN MEDIANX(
+    FILTER(ALL(Lap_times),
+        Lap_times[RaceDriverKey] = DriverRace &&
+        Lap_times[lap] >= StopLap - 3 && Lap_times[lap] < StopLap &&
+        Lap_times[milliseconds] > 0),
+    CONVERT(Lap_times[milliseconds], DOUBLE) / 1000.0
+)
+
+-- Pit_stops:
+Post-Stop Pace (sec) =
+VAR DriverRace = Pit_stops[RaceDriverKey]
+VAR StopLap = Pit_stops[lap]
+RETURN MEDIANX(
+    FILTER(ALL(Lap_times),
+        Lap_times[RaceDriverKey] = DriverRace &&
+        Lap_times[lap] >= StopLap + 2 && Lap_times[lap] <= StopLap + 4 &&
+        Lap_times[milliseconds] > 0),
+    CONVERT(Lap_times[milliseconds], DOUBLE) / 1000.0
+)
+
+-- Qualifying:
+Race Finish Position =
+VAR FinishValue = LOOKUPVALUE(Results[position], Results[RaceDriverKey], Qualifying[RaceDriverKey])
+RETURN IFERROR(VALUE(FinishValue), BLANK())

@@ -1,0 +1,6 @@
+Thumbs.db
+.DS_Store
+__pycache__/
+*.tmp
+*.bak
+/data/source/

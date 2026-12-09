@@ -1,0 +1,5 @@
+race_year,grand_prix,driver,stop_number,stop_lap,recorded_duration_sec,position_before,position_after,pre_stop_median_sec,post_stop_median_sec
+2025,Bahrain Grand Prix,Russell,1,13,24.044,2,6,99.098,98.067
+2025,Bahrain Grand Prix,Piastri,1,14,24.498,1,3,98.763,97.733
+2025,Bahrain Grand Prix,Russell,2,32,24.100,2,2,97.777,140.520
+2025,Bahrain Grand Prix,Piastri,2,32,24.900,1,1,97.677,140.563

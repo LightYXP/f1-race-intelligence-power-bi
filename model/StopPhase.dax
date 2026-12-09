@@ -1,0 +1,7 @@
+-- Modeling > New table; do not create relationships.
+Stop Phase =
+DATATABLE(
+    "Phase", STRING,
+    "SortOrder", INTEGER,
+    { {"Pre-stop", 1}, {"Post-stop", 2} }
+)

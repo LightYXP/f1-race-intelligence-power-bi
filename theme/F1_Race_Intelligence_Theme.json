@@ -1,0 +1,50 @@
+{
+  "name": "F1 Race Intelligence",
+  "dataColors": [
+    "#E10600",
+    "#2EC4B6",
+    "#A8B0BC",
+    "#E6B548",
+    "#7765CE",
+    "#4B99DD"
+  ],
+  "background": "#0F1115",
+  "foreground": "#F5F7FA",
+  "tableAccent": "#E10600",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#171A21"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "title": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#F5F7FA"
+              }
+            },
+            "fontSize": 12
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#343A46"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

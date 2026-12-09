@@ -1,0 +1,36 @@
+-- Selected reference measures; create separately in Power BI.
+Lap Time (sec) = DIVIDE(AVERAGE(Lap_times[milliseconds]), 1000)
+
+Fastest Recorded Lap (sec) = DIVIDE(CALCULATE(MIN(Lap_times[milliseconds]), Lap_times[milliseconds] > 0), 1000)
+
+Median Recorded Lap (sec) =
+MEDIANX(FILTER(Lap_times, Lap_times[milliseconds] > 0), CONVERT(Lap_times[milliseconds], DOUBLE) / 1000.0)
+
+Pit Stop Duration (sec) = DIVIDE(AVERAGE(Pit_stops[milliseconds]), 1000)
+Pit Stop Records = COUNTROWS(Pit_stops)
+Lap Records = COUNTROWS(Lap_times)
+Qualifying Records = COUNTROWS(Qualifying)
+Race Result Records = COUNTROWS(Results)
+
+Grid-to-Finish Change =
+VAR StartingPosition = SELECTEDVALUE(Results[grid])
+VAR FinishingPosition = SELECTEDVALUE(Results[positionOrder])
+RETURN IF(NOT ISBLANK(StartingPosition) && StartingPosition > 0 && NOT ISBLANK(FinishingPosition),
+    StartingPosition - FinishingPosition, BLANK())
+
+Stop Window Median (sec) =
+SWITCH(SELECTEDVALUE('Stop Phase'[Phase]),
+    "Pre-stop", AVERAGE(Pit_stops[Pre-Stop Pace (sec)]),
+    "Post-stop", AVERAGE(Pit_stops[Post-Stop Pace (sec)]), BLANK())
+
+Pace Change After Stop (sec) =
+AVERAGE(Pit_stops[Post-Stop Pace (sec)]) - AVERAGE(Pit_stops[Pre-Stop Pace (sec)])
+
+Championship Points = MAX(Driver_standings[points])
+Race Wins = COALESCE(CALCULATE(DISTINCTCOUNT(Results[raceId]), Results[positionOrder] = 1), 0)
+Podium Finishes = COALESCE(CALCULATE(DISTINCTCOUNT(Results[raceId]), Results[positionOrder] <= 3), 0)
+Average Qualifying Position = AVERAGE(Qualifying[position])
+RaceEntry Duplicate Keys = COUNTROWS(RaceEntry) - DISTINCTCOUNT(RaceEntry[RaceDriverKey])
+
+Driver Available for Team =
+IF(NOT ISFILTERED(Constructors[name]), 1, IF(COUNTROWS(RaceEntry) > 0, 1, 0))
