@@ -26,4 +26,4 @@ Some redundant direct connections were made inactive (dotted lines) to avoid amb
 An optional availability measure evaluates whether each driver has RaceEntry rows within selected team/year context and filters the Drivers slicer at the visual level. This avoids enabling bidirectional filtering throughout the data model; it must be tested in the report for correct season and team transfer behavior.
 
 ## Presentation model notes
-Original model screenshot is pending binary image upload. Solid lines denote active relationships; dotted lines inactive relationships.
+The [model relationship screenshot](../screenshots/data-model-relationships.png) has been uploaded. Solid lines denote active relationships; dotted lines inactive relationships. Solid lines denote active relationships; dotted lines inactive relationships.
